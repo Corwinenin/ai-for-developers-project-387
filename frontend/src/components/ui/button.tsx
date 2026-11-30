@@ -54,7 +54,4 @@ function Button({
   )
 }
 
-// shadcn/ui экспортирует варианты кнопки рядом с компонентом: ссылки
-// используют их, чтобы выглядеть как кнопки.
-// oxlint-disable-next-line react/only-export-components
 export { Button, buttonVariants }
