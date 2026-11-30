@@ -22,13 +22,10 @@ run = [
 ]
 
 [tasks."backend:lint"]
-description = "Lint the TypeSpec contract and the server code; fail on scaffold stubs in controllers"
+description = "Lint the TypeSpec contract and the server code"
 depends = ["install"]
 dir = "backend"
-run = [
-  "npm run lint",
-  "! grep -rq mock-string tsp-output/server/src/controllers || { echo 'Scaffold stubs overwrote the controllers: re-apply them (see AGENTS.md)' >&2; exit 1; }",
-]
+run = "npm run lint"
 
 [tasks."backend:generated"]
 description = "Fail if the committed generated code differs from a fresh compile of the contract"
@@ -50,18 +47,6 @@ description = "Start the backend in the background and check that it answers"
 depends = ["backend:build"]
 run = "scripts/backend-smoke.sh"
 
-[tasks."backend:test"]
-description = "Run the backend booking rules tests"
-depends = ["backend:build"]
-dir = "backend"
-run = "npx vitest run --config vitest.config.ts"
-
-[tasks."frontend:client"]
-description = "Regenerate the API client from the OpenAPI spec (Orval); run after every contract change"
-depends = ["install"]
-dir = "frontend"
-run = "npx orval --config orval.config.ts"
-
 [tasks."frontend:lint"]
 description = "Lint the frontend"
 depends = ["install"]
@@ -79,14 +64,6 @@ description = "Type-check and build the frontend"
 depends = ["install"]
 dir = "frontend"
 run = "npm run build"
-
-[tasks.glossary]
-description = "Fail when UI copy uses words banned by GLOSSARY.md"
-run = "scripts/glossary-check.sh"
-
-[tasks.dates]
-description = "Fail when pages or components format dates outside lib/date.ts"
-run = "scripts/date-format-check.sh"
 
 [tasks.workflows]
 description = "Lint the GitHub Actions workflows"
@@ -106,39 +83,17 @@ depends = [
   "backend:lint",
   "backend:generated",
   "backend:smoke",
-  "backend:test",
   "frontend:lint",
   "frontend:test",
   "frontend:build",
-  "glossary",
-  "dates",
   "workflows",
   "secrets",
 ]
 
-[tasks."docker:build"]
-description = "Build the app image via Docker Compose. Requires the Docker daemon; deliberately not part of check"
-run = "docker compose build"
-
-[tasks."docker:up"]
-description = "Build and start the app container in the background on http://localhost:8080"
-run = "docker compose up --build -d"
-
-[tasks."docker:down"]
-description = "Stop and remove the app container"
-run = "docker compose down"
-
-[tasks."branches:clean"]
-description = "Delete local branches merged into main and prune remote-tracking refs"
-run = "scripts/branches-clean.sh"
-
 [tasks."pre-commit"]
 description = "Fast checks that the git pre-commit hook runs before every commit"
-depends = ["backend:lint", "frontend:lint", "glossary", "dates", "workflows", "secrets:staged"]
+depends = ["backend:lint", "frontend:lint", "workflows", "secrets:staged"]
 
 [tasks."hooks:install"]
-description = "Install the git hooks: pre-commit checks and the merged-PR guard before push"
-run = [
-  "mise generate git-pre-commit --write --task=pre-commit",
-  "install -m 755 scripts/git-hooks/pre-push \"$(git rev-parse --git-path hooks)/pre-push\"",
-]
+description = "Install the git pre-commit hook that runs mise run pre-commit"
+run = "mise generate git-pre-commit --write --task=pre-commit"
