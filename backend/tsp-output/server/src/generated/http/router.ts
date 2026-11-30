@@ -6,7 +6,7 @@ import * as serverRaw from "./operations/server-raw.js";
 
 import { parseHeaderValueParameters } from "../helpers/header.js";
 
-import { MeetingTypes, Meetings } from "../models/all/booking-service.js";
+import { Widgets } from "../models/all/demo-service.js";
 
 import {
   RouterOptions,
@@ -15,7 +15,7 @@ import {
   HttpContext,
 } from "../helpers/router.js";
 
-export interface BookingServiceRouter {
+export interface DemoServiceRouter {
   /**
    * Dispatches the request to the appropriate service based on the request path.
    *
@@ -45,15 +45,13 @@ export interface BookingServiceRouter {
   ): void;
 }
 
-export function createBookingServiceRouter(
-  meetingTypes: MeetingTypes,
-  meetings: Meetings,
+export function createDemoServiceRouter(
+  widgets: Widgets,
   options: RouterOptions<{
-    meetingTypes: MeetingTypes<HttpContext>;
-    meetings: Meetings<HttpContext>;
+    widgets: Widgets<HttpContext>;
   }> = {},
-): BookingServiceRouter {
-  const __onRequestNotFound_40 =
+): DemoServiceRouter {
+  const __onRequestNotFound_30 =
     options.onRequestNotFound ??
     ((ctx) => {
       ctx.response.statusCode = 404;
@@ -61,7 +59,7 @@ export function createBookingServiceRouter(
       ctx.response.end("Not Found");
     });
 
-  const __onInvalidRequest_41 =
+  const __onInvalidRequest_31 =
     options.onInvalidRequest ??
     ((ctx, route, error) => {
       ctx.response.statusCode = 400;
@@ -69,7 +67,7 @@ export function createBookingServiceRouter(
       ctx.response.end(JSON.stringify({ error }));
     });
 
-  const __onInternalError_42 =
+  const __onInternalError_32 =
     options.onInternalError ??
     ((ctx, error) => {
       ctx.response.statusCode = 500;
@@ -77,69 +75,55 @@ export function createBookingServiceRouter(
       ctx.response.end("Internal server error.");
     });
 
-  const __routePolicies_43 = options.routePolicies ?? {};
+  const __routePolicies_33 = options.routePolicies ?? {};
 
-  const __routeHandlers_44 = {
-    meeting_types_list: createPolicyChainForRoute(
-      "meetingTypesListDispatch",
-      __routePolicies_43,
-      "meetingTypes",
+  const __routeHandlers_34 = {
+    widgets_list: createPolicyChainForRoute(
+      "widgetsListDispatch",
+      __routePolicies_33,
+      "widgets",
       "list",
-      serverRaw.meeting_types_list,
+      serverRaw.widgets_list,
     ),
-    meeting_types_create: createPolicyChainForRoute(
-      "meetingTypesCreateDispatch",
-      __routePolicies_43,
-      "meetingTypes",
-      "create",
-      serverRaw.meeting_types_create,
-    ),
-    meeting_types_read: createPolicyChainForRoute(
-      "meetingTypesReadDispatch",
-      __routePolicies_43,
-      "meetingTypes",
+    widgets_read: createPolicyChainForRoute(
+      "widgetsReadDispatch",
+      __routePolicies_33,
+      "widgets",
       "read",
-      serverRaw.meeting_types_read,
+      serverRaw.widgets_read,
     ),
-    meeting_types_update: createPolicyChainForRoute(
-      "meetingTypesUpdateDispatch",
-      __routePolicies_43,
-      "meetingTypes",
-      "update",
-      serverRaw.meeting_types_update,
-    ),
-    meeting_types_delete: createPolicyChainForRoute(
-      "meetingTypesDeleteDispatch",
-      __routePolicies_43,
-      "meetingTypes",
-      "delete",
-      serverRaw.meeting_types_delete,
-    ),
-    meeting_types_slots: createPolicyChainForRoute(
-      "meetingTypesSlotsDispatch",
-      __routePolicies_43,
-      "meetingTypes",
-      "slots",
-      serverRaw.meeting_types_slots,
-    ),
-    meetings_list: createPolicyChainForRoute(
-      "meetingsListDispatch",
-      __routePolicies_43,
-      "meetings",
-      "list",
-      serverRaw.meetings_list,
-    ),
-    meetings_create: createPolicyChainForRoute(
-      "meetingsCreateDispatch",
-      __routePolicies_43,
-      "meetings",
+    widgets_create: createPolicyChainForRoute(
+      "widgetsCreateDispatch",
+      __routePolicies_33,
+      "widgets",
       "create",
-      serverRaw.meetings_create,
+      serverRaw.widgets_create,
+    ),
+    widgets_update: createPolicyChainForRoute(
+      "widgetsUpdateDispatch",
+      __routePolicies_33,
+      "widgets",
+      "update",
+      serverRaw.widgets_update,
+    ),
+    widgets_delete: createPolicyChainForRoute(
+      "widgetsDeleteDispatch",
+      __routePolicies_33,
+      "widgets",
+      "delete",
+      serverRaw.widgets_delete,
+    ),
+    widgets_analyze: createPolicyChainForRoute(
+      "widgetsAnalyzeDispatch",
+      __routePolicies_33,
+      "widgets",
+      "analyze",
+      serverRaw.widgets_analyze,
     ),
   } as const;
 
   const dispatch = createPolicyChain(
-    "BookingServiceRouterDispatch",
+    "DemoServiceRouterDispatch",
     options.policies ?? [],
     async function (ctx, request, response) {
       const url = new URL(request.url!, `http://${request.headers.host}`);
@@ -147,88 +131,50 @@ export function createBookingServiceRouter(
 
       if (path.length === 0) {
         return ctx.errorHandlers.onRequestNotFound(ctx);
-      } else if (path.startsWith("/meeting")) {
+      } else if (path.startsWith("/widgets")) {
         path = path.slice(8);
         if (path.length === 0) {
-          return ctx.errorHandlers.onRequestNotFound(ctx);
-        } else if (path.startsWith("-types")) {
-          path = path.slice(6);
-          if (path.length === 0) {
-            switch (request.method) {
-              case "GET":
-                return __routeHandlers_44.meeting_types_list(ctx, meetingTypes);
-              case "POST":
-                return __routeHandlers_44.meeting_types_create(
-                  ctx,
-                  meetingTypes,
-                );
-              default:
-                return ctx.errorHandlers.onRequestNotFound(ctx);
-            }
-          } else if (path.startsWith("/")) {
-            path = path.slice(1);
-            if (path.length === 0) {
+          switch (request.method) {
+            case "GET":
+              return __routeHandlers_34.widgets_list(ctx, widgets);
+            case "POST":
+              return __routeHandlers_34.widgets_create(ctx, widgets);
+            default:
               return ctx.errorHandlers.onRequestNotFound(ctx);
-            } else {
-              let __id_idx = path.indexOf("/");
-              __id_idx = __id_idx === -1 ? path.length : __id_idx;
-              const id = path.slice(0, __id_idx);
-              path = path.slice(__id_idx);
+          }
+        } else if (path.startsWith("/")) {
+          path = path.slice(1);
+          if (path.length === 0) {
+            return ctx.errorHandlers.onRequestNotFound(ctx);
+          } else {
+            let __id_idx = path.indexOf("/");
+            __id_idx = __id_idx === -1 ? path.length : __id_idx;
+            const id = path.slice(0, __id_idx);
+            path = path.slice(__id_idx);
+            if (path.length === 0) {
+              switch (request.method) {
+                case "GET":
+                  return __routeHandlers_34.widgets_read(ctx, widgets, id);
+                case "PATCH":
+                  return __routeHandlers_34.widgets_update(ctx, widgets, id);
+                case "DELETE":
+                  return __routeHandlers_34.widgets_delete(ctx, widgets, id);
+                default:
+                  return ctx.errorHandlers.onRequestNotFound(ctx);
+              }
+            } else if (path.startsWith("/analyze")) {
+              path = path.slice(8);
               if (path.length === 0) {
                 switch (request.method) {
-                  case "GET":
-                    return __routeHandlers_44.meeting_types_read(
-                      ctx,
-                      meetingTypes,
-                      id,
-                    );
-                  case "PATCH":
-                    return __routeHandlers_44.meeting_types_update(
-                      ctx,
-                      meetingTypes,
-                      id,
-                    );
-                  case "DELETE":
-                    return __routeHandlers_44.meeting_types_delete(
-                      ctx,
-                      meetingTypes,
-                      id,
-                    );
+                  case "POST":
+                    return __routeHandlers_34.widgets_analyze(ctx, widgets, id);
                   default:
                     return ctx.errorHandlers.onRequestNotFound(ctx);
                 }
-              } else if (path.startsWith("/slots")) {
-                path = path.slice(6);
-                if (path.length === 0) {
-                  switch (request.method) {
-                    case "GET":
-                      return __routeHandlers_44.meeting_types_slots(
-                        ctx,
-                        meetingTypes,
-                        id,
-                      );
-                    default:
-                      return ctx.errorHandlers.onRequestNotFound(ctx);
-                  }
-                } else {
-                  return ctx.errorHandlers.onRequestNotFound(ctx);
-                }
+              } else {
+                return ctx.errorHandlers.onRequestNotFound(ctx);
               }
             }
-          }
-        } else if (path.startsWith("s")) {
-          path = path.slice(1);
-          if (path.length === 0) {
-            switch (request.method) {
-              case "GET":
-                return __routeHandlers_44.meetings_list(ctx, meetings);
-              case "POST":
-                return __routeHandlers_44.meetings_create(ctx, meetings);
-              default:
-                return ctx.errorHandlers.onRequestNotFound(ctx);
-            }
-          } else {
-            return ctx.errorHandlers.onRequestNotFound(ctx);
           }
         }
       }
@@ -237,26 +183,26 @@ export function createBookingServiceRouter(
     },
   );
 
-  const __errorHandlers_45 = {
-    onRequestNotFound: __onRequestNotFound_40,
-    onInvalidRequest: __onInvalidRequest_41,
-    onInternalError: __onInternalError_42,
+  const __errorHandlers_35 = {
+    onRequestNotFound: __onRequestNotFound_30,
+    onInvalidRequest: __onInvalidRequest_31,
+    onInternalError: __onInternalError_32,
   };
   return {
     dispatch(request, response) {
-      const ctx = { request, response, errorHandlers: __errorHandlers_45 };
+      const ctx = { request, response, errorHandlers: __errorHandlers_35 };
       return dispatch(ctx, request, response).catch((e) =>
-        __onInternalError_42(ctx, e),
+        __onInternalError_32(ctx, e),
       );
     },
     expressMiddleware: function (request, response, next) {
-      const ctx = { request, response, errorHandlers: __errorHandlers_45 };
+      const ctx = { request, response, errorHandlers: __errorHandlers_35 };
       void dispatch(
         {
           request,
           response,
           errorHandlers: {
-            ...__errorHandlers_45,
+            ...__errorHandlers_35,
             onRequestNotFound: function () {
               next();
             },
@@ -264,7 +210,7 @@ export function createBookingServiceRouter(
         },
         request,
         response,
-      ).catch((e) => __onInternalError_42(ctx, e));
+      ).catch((e) => __onInternalError_32(ctx, e));
     },
   };
 }

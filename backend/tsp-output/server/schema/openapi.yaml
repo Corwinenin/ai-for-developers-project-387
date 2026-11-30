@@ -1,15 +1,14 @@
 openapi: 3.1.0
 info:
-  title: Запись на звонок
+  title: Widget Service
   version: 0.0.0
 tags:
-  - name: Meeting types
-  - name: Meetings
+  - name: Widgets
 paths:
-  /meeting-types:
+  /widgets:
     get:
-      operationId: MeetingTypes_list
-      description: Список типов встреч.
+      operationId: Widgets_list
+      description: List widgets
       parameters: []
       responses:
         '200':
@@ -17,40 +16,44 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/MeetingType'
-      tags:
-        - Meeting types
-    post:
-      operationId: MeetingTypes_create
-      description: Создать тип встречи.
-      parameters: []
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/MeetingType'
-        '400':
-          description: The server could not understand the request due to invalid syntax.
+                $ref: '#/components/schemas/WidgetList'
+        default:
+          description: An unexpected error response.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
       tags:
-        - Meeting types
+        - Widgets
+    post:
+      operationId: Widgets_create
+      description: Create a widget
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Widget'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Widgets
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingTypeInput'
-  /meeting-types/{id}:
+              $ref: '#/components/schemas/Widget'
+  /widgets/{id}:
     get:
-      operationId: MeetingTypes_read
-      description: Прочитать тип встречи.
+      operationId: Widgets_read
+      description: Read widgets
       parameters:
         - name: id
           in: path
@@ -63,18 +66,18 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MeetingType'
-        '404':
-          description: The server cannot find the requested resource.
+                $ref: '#/components/schemas/Widget'
+        default:
+          description: An unexpected error response.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
       tags:
-        - Meeting types
+        - Widgets
     patch:
-      operationId: MeetingTypes_update
-      description: Изменить тип встречи.
+      operationId: Widgets_update
+      description: Update a widget
       parameters:
         - name: id
           in: path
@@ -87,30 +90,24 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MeetingType'
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '404':
-          description: The server cannot find the requested resource.
+                $ref: '#/components/schemas/Widget'
+        default:
+          description: An unexpected error response.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
       tags:
-        - Meeting types
+        - Widgets
       requestBody:
         required: true
         content:
           application/merge-patch+json:
             schema:
-              $ref: '#/components/schemas/MeetingTypeInputMergePatchUpdate'
+              $ref: '#/components/schemas/WidgetMergePatchUpdate'
     delete:
-      operationId: MeetingTypes_delete
-      description: Удалить тип встречи.
+      operationId: Widgets_delete
+      description: Delete a widget
       parameters:
         - name: id
           in: path
@@ -120,119 +117,51 @@ paths:
       responses:
         '204':
           description: 'There is no content to send for this request, but the headers may be useful. '
-        '404':
-          description: The server cannot find the requested resource.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '409':
-          description: The request conflicts with the current state of the server.
+        default:
+          description: An unexpected error response.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
       tags:
-        - Meeting types
-  /meeting-types/{id}/slots:
-    get:
-      operationId: MeetingTypes_slots
-      description: |-
-        Слоты окна записи: 14 календарных дней от сегодняшнего дня (Europe/Moscow).
-        Параметр from (YYYY-MM-DD) сдвигает видимый старт окна, конец не меняется.
-        Часы работы владельца 09:00–18:00, шаг стартов 15 минут, встреча
-        заканчивается не позже 18:00.
+        - Widgets
+  /widgets/{id}/analyze:
+    post:
+      operationId: Widgets_analyze
+      description: Analyze a widget
       parameters:
         - name: id
           in: path
           required: true
           schema:
             type: string
-        - name: from
-          in: query
-          required: false
-          schema:
-            type: string
-            format: date
-          explode: false
       responses:
         '200':
           description: The request has succeeded.
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Slot'
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '404':
-          description: The server cannot find the requested resource.
+                $ref: '#/components/schemas/AnalyzeResult'
+        default:
+          description: An unexpected error response.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
       tags:
-        - Meeting types
-  /meetings:
-    get:
-      operationId: Meetings_list
-      description: Предстоящие встречи владельца, по времени начала.
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Meeting'
-      tags:
-        - Meetings
-    post:
-      operationId: Meetings_create
-      description: Записать гостя на свободный слот.
-      parameters: []
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Meeting'
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '404':
-          description: The server cannot find the requested resource.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '409':
-          description: The request conflicts with the current state of the server.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-      tags:
-        - Meetings
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/MeetingCreate'
+        - Widgets
 components:
   schemas:
+    AnalyzeResult:
+      type: object
+      required:
+        - id
+        - analysis
+      properties:
+        id:
+          type: string
+        analysis:
+          type: string
     Error:
       type: object
       required:
@@ -240,99 +169,46 @@ components:
         - message
       properties:
         code:
-          type: string
+          type: integer
+          format: int32
         message:
           type: string
-    Meeting:
+    Widget:
       type: object
       required:
         - id
-        - endsAt
+        - weight
+        - color
       properties:
         id:
           type: string
-          format: uuid
-        endsAt:
-          type: string
-          format: date-time
-      allOf:
-        - $ref: '#/components/schemas/MeetingCreate'
-      description: 'Встреча: занятый слот с именем гостя.'
-    MeetingCreate:
-      type: object
-      required:
-        - meetingTypeId
-        - startsAt
-        - guestName
-      properties:
-        meetingTypeId:
-          type: string
-          format: uuid
-        startsAt:
-          type: string
-          format: date-time
-          description: ISO 8601 с явным смещением, например 2026-12-10T09:00:00+03:00.
-        guestName:
-          type: string
-          minLength: 1
-    MeetingType:
-      type: object
-      required:
-        - id
-      properties:
-        id:
-          type: string
-          format: uuid
-      allOf:
-        - $ref: '#/components/schemas/MeetingTypeInput'
-      description: 'Тип встречи: шаблон встречи с названием, описанием и длительностью.'
-    MeetingTypeInput:
-      type: object
-      required:
-        - name
-        - durationMinutes
-      properties:
-        name:
-          type: string
-          minLength: 1
-        description:
-          type: string
-        durationMinutes:
+        weight:
           type: integer
           format: int32
-          minimum: 1
-    MeetingTypeInputMergePatchUpdate:
-      type: object
-      properties:
-        name:
-          type: string
-          minLength: 1
-        description:
-          anyOf:
-            - type: string
-            - type: 'null'
-        durationMinutes:
-          type: integer
-          format: int32
-          minimum: 1
-    Slot:
-      type: object
-      required:
-        - id
-        - startsAt
-        - status
-      properties:
-        id:
-          type: string
-          format: uuid
-        startsAt:
-          type: string
-          format: date-time
-          description: ISO 8601 с явным смещением, например 2026-12-10T09:00:00+03:00.
-        status:
+        color:
           type: string
           enum:
-            - free
-            - busy
-          description: 'free: слот свободен; busy: слот занят встречей.'
-      description: 'Слот: возможный старт встречи внутри окна записи. Время в Europe/Moscow.'
+            - red
+            - blue
+    WidgetList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Widget'
+    WidgetMergePatchUpdate:
+      type: object
+      properties:
+        id:
+          type: string
+        weight:
+          type: integer
+          format: int32
+        color:
+          type: string
+          enum:
+            - red
+            - blue
