@@ -5,11 +5,17 @@ import { SlotsOptions } from "../synthetic.js";
 /**
  * Тип встречи: шаблон встречи с названием, описанием и длительностью.
  */
-export interface MeetingType extends MeetingTypeInput {
+export interface MeetingType {
   id: string;
+
+  name: string;
+
+  description?: string;
+
+  durationMinutes: number;
 }
 
-export interface MeetingTypeInput {
+export interface MeetingTypeCreate {
   name: string;
 
   description?: string;
@@ -21,12 +27,6 @@ export interface MeetingTypeCreated {
   statusCode: 201;
 
   body: MeetingType;
-}
-
-export interface BadRequestResponse {
-  statusCode: 400;
-
-  body: Error;
 }
 
 export interface Error {
@@ -41,7 +41,7 @@ export interface NotFoundResponse {
   body: Error;
 }
 
-export interface MeetingTypeInputMergePatchUpdate {
+export interface MeetingTypeCreateMergePatchUpdate {
   name?: string;
 
   description?: string | null;
@@ -49,44 +49,31 @@ export interface MeetingTypeInputMergePatchUpdate {
   durationMinutes?: number;
 }
 
-export interface OverlapResponse {
-  statusCode: 409;
-
-  body: Error;
-}
-
 /**
- * Слот: возможный старт встречи внутри окна записи. Время в Europe/Moscow.
+ * Слот: возможный старт встречи внутри окна записи.
  */
 export interface Slot {
-  id: string;
-
-  /**
-   * ISO 8601 с явным смещением, например 2026-12-10T09:00:00+03:00.
-   */
   startsAt: string;
-
-  /**
-   * free: слот свободен; busy: слот занят встречей.
-   */
-  status: "free" | "busy";
 }
 
 /**
  * Встреча: занятый слот с именем гостя.
  */
-export interface Meeting extends MeetingCreate {
+export interface Meeting {
   id: string;
 
+  meetingTypeId: string;
+
+  startsAt: string;
+
   endsAt: string;
+
+  guestName: string;
 }
 
 export interface MeetingCreate {
   meetingTypeId: string;
 
-  /**
-   * ISO 8601 с явным смещением, например 2026-12-10T09:00:00+03:00.
-   */
   startsAt: string;
 
   guestName: string;
@@ -96,6 +83,12 @@ export interface MeetingCreated {
   statusCode: 201;
 
   body: Meeting;
+}
+
+export interface ConflictResponse {
+  statusCode: 409;
+
+  body: Error;
 }
 
 export interface MeetingTypes<Context = unknown> {
@@ -109,8 +102,8 @@ export interface MeetingTypes<Context = unknown> {
    */
   create(
     ctx: Context,
-    body: MeetingTypeInput,
-  ): Promise<MeetingTypeCreated | BadRequestResponse>;
+    body: MeetingTypeCreate,
+  ): Promise<MeetingTypeCreated | Error>;
 
   /**
    * Прочитать тип встречи.
@@ -123,28 +116,22 @@ export interface MeetingTypes<Context = unknown> {
   update(
     ctx: Context,
     id: string,
-    body: MeetingTypeInputMergePatchUpdate,
-  ): Promise<MeetingType | NotFoundResponse | BadRequestResponse>;
+    body: MeetingTypeCreateMergePatchUpdate,
+  ): Promise<MeetingType | NotFoundResponse | Error>;
 
   /**
    * Удалить тип встречи.
    */
-  delete(
-    ctx: Context,
-    id: string,
-  ): Promise<void | NotFoundResponse | OverlapResponse>;
+  delete(ctx: Context, id: string): Promise<void | NotFoundResponse>;
 
   /**
-   * Слоты окна записи: 14 календарных дней от сегодняшнего дня (Europe/Moscow).
-   * Параметр from (YYYY-MM-DD) сдвигает видимый старт окна, конец не меняется.
-   * Часы работы владельца 09:00–18:00, шаг стартов 15 минут, встреча
-   * заканчивается не позже 18:00.
+   * Слоты окна записи: 14 календарных дней, начиная с fromDate (по умолчанию сегодня).
    */
   slots(
     ctx: Context,
     id: string,
     options?: SlotsOptions,
-  ): Promise<Slot[] | NotFoundResponse | BadRequestResponse>;
+  ): Promise<Slot[] | NotFoundResponse>;
 }
 
 export interface Meetings<Context = unknown> {
@@ -159,7 +146,5 @@ export interface Meetings<Context = unknown> {
   create(
     ctx: Context,
     body: MeetingCreate,
-  ): Promise<
-    MeetingCreated | NotFoundResponse | OverlapResponse | BadRequestResponse
-  >;
+  ): Promise<MeetingCreated | NotFoundResponse | ConflictResponse | Error>;
 }
