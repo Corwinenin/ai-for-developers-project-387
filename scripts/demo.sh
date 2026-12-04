@@ -1,12 +1,12 @@
 #!/bin/sh
-# Сквозной сценарий записи через API для локальной проверки сервиса.
-# Запуск: sh scripts/demo.sh
+# Сквозной сценарий записи для демонстрации сервиса.
+# Запись: asciinema rec demo.cast -c 'sh scripts/demo.sh'
 set -eux
 
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$root"
 
-port="${DEMO_PORT:-8080}"
+port="${DEMO_PORT:-3918}"
 base="http://localhost:$port"
 
 mise run backend:build > /dev/null
