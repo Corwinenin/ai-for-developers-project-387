@@ -2,18 +2,22 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { meetingTypesRead, meetingsCreate, type MeetingType } from '@/api/client'
-import { TypeDurationLine, type BookingPass } from '@/components/booking'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { meetingLine, moscowHM } from '@/lib/date'
+import { moscowDayLabel, slotRange } from '@/lib/date'
+
+interface PassedState {
+  guestName?: string
+  day?: string
+}
 
 export function ConfirmPage() {
   const { typeId } = useParams()
   const [params] = useSearchParams()
   const navigate = useNavigate()
-  const passed = useLocation().state as BookingPass | null
+  const passed = useLocation().state as PassedState | null
 
   const [type, setType] = useState<MeetingType | null>(null)
   const [name, setName] = useState(passed?.guestName ?? '')
@@ -74,9 +78,9 @@ export function ConfirmPage() {
     return (
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
         <p className="text-muted-foreground">Слот не выбран.</p>
-        <Link to="/book" className={buttonVariants({ variant: 'outline' })}>
+        <Button variant="outline" render={<Link to="/book" />}>
           К выбору времени
-        </Link>
+        </Button>
       </div>
     )
   }
@@ -84,28 +88,47 @@ export function ConfirmPage() {
   if (done) {
     return (
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-        <h1 className="text-2xl font-semibold">Встреча подтверждена. До встречи!</h1>
+        <h1 className="text-2xl font-semibold">Бронь подтверждена. До встречи!</h1>
         <p className="text-muted-foreground">
-          {type ? meetingLine(done, type.durationMinutes) : `${moscowHM(done)} (Москва).`}
+          Встреча: {moscowDayLabel(done)}, {slotRange(done, type?.durationMinutes ?? 30)}{' '}
+          (Москва).
         </p>
-        <Link to="/book" className={buttonVariants()}>
-          Записаться еще
-        </Link>
+        <Button render={<Link to="/book" />}>Забронировать еще</Button>
       </div>
     )
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 p-6">
-      {type ? <TypeDurationLine type={type} /> : <p className="text-sm text-muted-foreground">Загрузка…</p>}
+    <div className="mx-auto grid w-full max-w-4xl flex-1 items-start gap-6 p-6 lg:grid-cols-[260px_1fr]">
+      <Card>
+        <CardHeader>
+          <CardTitle>Информация</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3 text-sm">
+          <div>
+            <p className="text-muted-foreground">Тип встречи</p>
+            <p>{type?.name ?? '—'}</p>
+          </div>
+          <div>
+            <p className="text-muted-foreground">Выбранная дата</p>
+            <p>{moscowDayLabel(slotStartsAt)}</p>
+          </div>
+          <div>
+            <p className="text-muted-foreground">Выбранное время</p>
+            <p>{slotRange(slotStartsAt, type?.durationMinutes ?? 30)}</p>
+          </div>
+          <div>
+            <p className="text-muted-foreground">Длительность встречи</p>
+            <p>{type ? `${type.durationMinutes} мин` : '—'}</p>
+          </div>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader>
           <CardTitle>Подтверждение записи</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          {type && slotStartsAt ? (
-            <p className="text-sm text-muted-foreground">{meetingLine(slotStartsAt, type.durationMinutes)}</p>
-          ) : null}
           <div className="flex flex-col gap-2">
             <Label htmlFor="guestName">Имя</Label>
             <Input
