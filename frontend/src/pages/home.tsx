@@ -1,35 +1,29 @@
-import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 const features = [
-  'Слоты с шагом 15 минут с 09:00 до 18:00.',
-  'Проверка пересечения при записи.',
-  'Просмотр предстоящих событий в отдельном разделе.',
+  'Выбор типа встречи и удобного времени.',
+  'Быстрая запись на свободный слот.',
+  'Управление типами встреч и просмотр предстоящих записей в админке.',
 ]
 
 export function HomePage() {
   return (
-    <div className="mx-auto grid w-full max-w-5xl flex-1 items-center gap-10 p-6 lg:grid-cols-2">
-      <div className="flex flex-col items-start gap-4">
-        <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-          БЫСТРАЯ ЗАПИСЬ НА ЗВОНОК
-        </span>
+    <div className="flex flex-1 flex-col items-center justify-center gap-8 p-6">
+      <div className="flex max-w-xl flex-col items-center gap-4 text-center">
         <h1 className="text-3xl font-semibold">Запись на звонок</h1>
         <p className="text-muted-foreground">
-          Запишитесь на звонок без лишних шагов. Один экран, понятные слоты, быстрая
-          запись. Выберите время и запишитесь в пару кликов.
+          Выберите тип встречи и удобное время, чтобы записаться на звонок.
         </p>
-        <Link to="/book" className={buttonVariants({ size: 'lg' })}>
+        <Button size="lg" render={<Link to="/book" />}>
           Записаться
-          <ArrowRight className="size-4" />
-        </Link>
+        </Button>
       </div>
 
-      <Card>
+      <Card className="w-full max-w-xl">
         <CardHeader>
-          <CardTitle>Что доступно прямо сейчас</CardTitle>
+          <CardTitle>Возможности</CardTitle>
         </CardHeader>
         <CardContent>
           <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">

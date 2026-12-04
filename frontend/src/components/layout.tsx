@@ -14,11 +14,14 @@ export function Layout() {
           <span>Запись на звонок</span>
         </NavLink>
         <nav className="flex items-center gap-4">
-          <NavLink to="/book" className={navLinkClass}>
-            Записаться
+          <NavLink to="/admin" className={navLinkClass}>
+            Типы встреч
           </NavLink>
           <NavLink to="/admin/meetings" className={navLinkClass}>
-            Предстоящие события
+            Встречи
+          </NavLink>
+          <NavLink to="/book" className={navLinkClass}>
+            Записаться
           </NavLink>
           <ThemeToggle />
         </nav>
