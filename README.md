@@ -106,7 +106,7 @@ mise run check
 cd frontend && npm run dev
 ```
 
-Бекенд — http://localhost:3000, Swagger UI на `/.api-docs`:
+Бекенд — http://localhost:8080, Swagger UI на `/.api-docs`:
 
 ```bash
 cd backend/tsp-output/server && npm run build && npm start
@@ -114,7 +114,7 @@ cd backend/tsp-output/server && npm run build && npm start
 
 ### Docker
 
-Одна команда собирает образ и поднимает сервис на http://localhost:3000:
+Одна команда собирает образ и поднимает сервис на http://localhost:8080:
 
 ```bash
 mise run docker:up
@@ -138,7 +138,7 @@ mise run docker:up
 
 ![Сквозной сценарий записи](docs/screenshots/demo.gif)
 
-Тот же путь через API можно повторить локально — скрипт поднимает бекенд на порту 3918 и показывает статусы слотов и созданную встречу:
+Тот же путь через API можно повторить локально — скрипт поднимает бекенд на порту 8080 и показывает статусы слотов и созданную встречу:
 
 ```bash
 sh scripts/demo.sh

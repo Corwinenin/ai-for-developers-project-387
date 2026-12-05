@@ -6,7 +6,7 @@ set -eux
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$root"
 
-port="${DEMO_PORT:-3918}"
+port="${DEMO_PORT:-8080}"
 base="http://localhost:$port"
 
 mise run backend:build > /dev/null

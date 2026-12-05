@@ -121,7 +121,7 @@ description = "Build the app image via Docker Compose. Requires the Docker daemo
 run = "docker compose build"
 
 [tasks."docker:up"]
-description = "Build and start the app container in the background on http://localhost:3000"
+description = "Build and start the app container in the background on http://localhost:8080"
 run = "docker compose up --build -d"
 
 [tasks."docker:down"]

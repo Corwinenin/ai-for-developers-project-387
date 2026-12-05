@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-port="${SMOKE_PORT:-3917}"
+port="${SMOKE_PORT:-8080}"
 cd "$(dirname "$0")/../backend/tsp-output/server"
 
 PORT="$port" node dist/src/main.js &
