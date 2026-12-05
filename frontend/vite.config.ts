@@ -14,8 +14,8 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/meeting-types': 'http://localhost:8080',
-      '/meetings': 'http://localhost:8080',
+      '/meeting-types': 'http://localhost:3000',
+      '/meetings': 'http://localhost:3000',
     },
   },
   test: {

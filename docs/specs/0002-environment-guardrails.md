@@ -1,6 +1,6 @@
 # Спека 0002. Защитные проверки среды: глоссарий, тесты и защита PR
 
-Опубликована в трекере: [issue #26](https://github.com/Corwinenin/ai-for-developers-project-387/issues/26).
+Опубликована в трекере: [issue #26](https://github.com/Corwinenin/ai-for-developers-project-386/issues/26).
 
 ## Постановка проблемы
 

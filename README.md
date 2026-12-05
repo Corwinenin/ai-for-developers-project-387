@@ -1,9 +1,7 @@
-# Календарь звонков (продолжение)
+# Запись на звонок
 
 
-[![hexlet-check](https://github.com/Corwinenin/ai-for-developers-project-387/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Corwinenin/ai-for-developers-project-387/actions)
-
-Интегрируйте работу агентов в GitHub проект
+[![hexlet-check](https://github.com/Corwinenin/ai-for-developers-project-386/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Corwinenin/ai-for-developers-project-386/actions)
 
 Разработайте совместно с ИИ сервис для бронирования календаря
 
@@ -84,8 +82,8 @@
 ### Установка
 
 ```bash
-git clone https://github.com/Corwinenin/ai-for-developers-project-387.git
-cd ai-for-developers-project-387
+git clone https://github.com/Corwinenin/ai-for-developers-project-386.git
+cd ai-for-developers-project-386
 mise install
 mise run install
 ```
@@ -106,7 +104,7 @@ mise run check
 cd frontend && npm run dev
 ```
 
-Бекенд — http://localhost:8080, Swagger UI на `/.api-docs`:
+Бекенд — http://localhost:3000, Swagger UI на `/.api-docs`:
 
 ```bash
 cd backend/tsp-output/server && npm run build && npm start
@@ -114,7 +112,7 @@ cd backend/tsp-output/server && npm run build && npm start
 
 ### Docker
 
-Одна команда собирает образ и поднимает сервис на http://localhost:8080:
+Одна команда собирает образ и поднимает сервис на http://localhost:3000:
 
 ```bash
 mise run docker:up
@@ -124,7 +122,7 @@ mise run docker:up
 
 ### Деплой в Render
 
-- **Ссылка на задеплоенный сервис:** <https://ai-for-developers-project-387-n8cq.onrender.com>.
+- **Ссылка на задеплоенный сервис:** <https://ai-for-developers-project-386-n8cq.onrender.com>.
 - **Ограничение хранения данных:** данные бэкенда хранятся в памяти процесса и теряются при перезапуске/редеплое; на free tier сервис может спать после бездействия.
 
 ### Подключение MCP Render без секретов
@@ -138,7 +136,7 @@ mise run docker:up
 
 ![Сквозной сценарий записи](docs/screenshots/demo.gif)
 
-Тот же путь через API можно повторить локально — скрипт поднимает бекенд на порту 8080 и показывает статусы слотов и созданную встречу:
+Тот же путь через API можно повторить локально — скрипт поднимает бекенд на порту 3918 и показывает статусы слотов и созданную встречу:
 
 ```bash
 sh scripts/demo.sh

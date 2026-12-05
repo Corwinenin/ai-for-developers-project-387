@@ -13,10 +13,10 @@ Hexlet course project «Запись на звонок»: a simplified booking s
 ## Commands
 
 - `mise install` once, then `mise run check` before pushing. It runs every check. `mise tasks` lists the single tasks.
-- Dev servers: `npm run dev` in `frontend/` (port 5173). Backend: `npm run build && npm start` in `backend/tsp-output/server/` (port 8080).
+- Dev servers: `npm run dev` in `frontend/` (port 5173). Backend: `npm run build && npm start` in `backend/tsp-output/server/` (port 3000).
 - `backend:generated` compares the committed state: commit before running the full check.
 - Git hooks: `mise run hooks:install` once per clone. The pre-commit hook runs `mise run pre-commit`; the pre-push hook blocks pushing to a branch whose PR is already merged.
-- Docker: `mise run docker:up` builds and starts the container on http://localhost:8080; `mise run docker:down` stops it. `mise run docker:build` only builds. Requires Docker Desktop running.
+- Docker: `mise run docker:up` builds and starts the container on http://localhost:3000; `mise run docker:down` stops it. `mise run docker:build` only builds. Requires Docker Desktop running.
 - Merged branches: `mise run branches:clean` deletes local branches already in `main` and prunes remote-tracking refs. Add `--remote` when running `scripts/branches-clean.sh` directly to delete merged remote branches too.
 - `backend/tsp-output/server/src/main.ts` is the hand-written production entry (static files from `FRONTEND_DIR`); Docker and `npm start` run it. The scaffold's `index.ts` is deleted: `hsjs-scaffold --force` recreates it without the store wiring and overwrites the controllers, so re-apply them after running it.
 - Backend tests live in `backend/tests/`, outside the generated tree. Run them with `mise run backend:test`.
@@ -39,7 +39,7 @@ Hexlet course project «Запись на звонок»: a simplified booking s
 
 ### Issue tracker
 
-GitHub Issues in `Corwinenin/ai-for-developers-project-387`, via `gh`. See `docs/agents/issue-tracker.md`.
+GitHub Issues in `Corwinenin/ai-for-developers-project-386`, via `gh`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
