@@ -20,6 +20,9 @@ export function Layout() {
           <NavLink to="/admin/meetings" className={navLinkClass}>
             Предстоящие события
           </NavLink>
+          <NavLink to="/instruction" className={navLinkClass}>
+            Инструкция
+          </NavLink>
           <ThemeToggle />
         </nav>
       </header>

@@ -4,6 +4,7 @@ import { AdminPage } from '@/pages/admin'
 import { BookPage } from '@/pages/book'
 import { ConfirmPage } from '@/pages/confirm'
 import { HomePage } from '@/pages/home'
+import { InstructionPage } from '@/pages/instruction'
 import { MeetingsPage } from '@/pages/meetings'
 import { SlotsPage } from '@/pages/slots'
 
@@ -17,6 +18,7 @@ function App() {
         <Route path="book" element={<BookPage />} />
         <Route path="book/:typeId" element={<SlotsPage />} />
         <Route path="book/:typeId/confirm" element={<ConfirmPage />} />
+        <Route path="instruction" element={<InstructionPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
