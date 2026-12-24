@@ -1,0 +1,33 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+context: |
+  This is the Hexlet course project "Запись на звонок" — a Cal.com-style booking service.
+  - API contract: TypeSpec at backend/main.tsp, compiled to backend/tsp-output/server/ (OpenAPI 3.1 + Express server). Do not edit generated files; change main.tsp and run `npx tsp compile .`.
+  - Frontend: React + Vite + TypeScript + shadcn/ui, talks to backend via generated Orval client (frontend/src/api/client.ts). Regenerate with `mise run frontend:client` after contract changes.
+  - Task runner: mise (mise.toml). `mise run check` runs every check before push.
+  - Booking rules (from README section «О проекте»): no overlapping bookings, slot step 15 minutes, booking window 14 days; owner hours 09:00–18:00 Europe/Moscow.
+  - Glossary: GLOSSARY.md defines domain terms (Владелец, Гость, Тип встречи, Слот, Окно записи, Встреча, Пересечение). Use them in UI copy.
+  - Copies: docs/screenshots/hexlet/ holds the reference screens the UI must match.
+  - Git workflow: PRs close with `Closes #N`; body uses PR template Summary / Evidence / Merge Danger / Closes #.
+
+# Per-artifact rules (optional)
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always state what is out of scope
+    - Align UI copy with GLOSSARY.md terms
+  tasks:
+    - Break tasks into chunks of max 2 hours
+    - Every PR includes `Closes #N` in the body
+
+# Per-operation guidance (optional)
+operations:
+  apply:
+    guidance:
+      - Run `mise run check` before pushing; keep it green
+      - Regenerate OpenAPI and Orval client after TypeSpec changes
+  archive:
+    guidance:
+      - Summarize the archive outcome before finishing

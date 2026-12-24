@@ -1,0 +1,28 @@
+name: comment
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+
+jobs:
+  check:
+    # Runs on manual dispatch or when a comment on a plain issue starts with the /check command
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.pull_request == null &&
+        github.event.comment.user.type != 'Bot' &&
+        startsWith(github.event.comment.body, '/check'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@v5
+
+      - run: mise run check
